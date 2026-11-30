@@ -3,8 +3,7 @@ const headline = ['Software', 'engineer,', 'ex-mechanical.']
 
 const masthead = [
   { label: 'Based', value: 'Auckland, New Zealand' },
-  { label: 'Open to', value: 'Hybrid and remote roles' },
-  { label: 'Now', value: 'Full stack developer, Gherkin Media' },
+  { label: 'Now', value: 'Technical lead, Gherkin Media' },
   { label: 'Maintained', value: '600+ client websites' },
   { label: 'Commerce', value: '$1 million+ yearly Shopify orders' },
   { label: 'Certified', value: 'AWS Cloud Practitioner, 2025' },
