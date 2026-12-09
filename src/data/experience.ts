@@ -2,51 +2,64 @@ import type { ExperienceEntry } from '../types'
 
 export const experience: ExperienceEntry[] = [
   {
-    role: 'Technical Lead',
     company: 'Gherkin Media',
     companyUrl: 'https://gherkinmedia.co.nz',
-    period: 'Dec 2026 – Present',
-    current: true,
     emoji: '🥒',
-    highlights: [
-      'Own how Gherkin Media builds, hosts and maintains its websites and apps, and make the technical calls on migrations, plugins and anything that touches a live site.',
-      'Lead the development team: assign the work, review the code, set the technical standards and mentor the interns.',
-      'Building is still the biggest part of the week: client sites and features in WordPress, Shopify and custom apps, delivered on time and launch-ready.',
-      'Keep client sites secure, up to date and online, from care plans and WordPress hosting through to DNS and email deliverability.',
-      'Run and extend the in-house AI brain and its automations, and keep finding hours to hand back to the team.',
+    roles: [
+      {
+        role: 'Technical Lead',
+        period: 'Dec 2026 – Present',
+        current: true,
+        highlights: [
+          'Lead the technical direction for how Gherkin Media builds, hosts and maintains client websites and applications.',
+          'Own key technical decisions, including migrations, hosting, plugins and changes to live sites.',
+          'Manage the development team by assigning work, reviewing code, setting technical standards and mentoring interns.',
+          'Deliver client projects in WordPress, Shopify and custom applications on schedule and to a launch-ready standard.',
+          'Maintain the security, reliability and uptime of client sites, covering care plans, WordPress hosting, DNS and email deliverability.',
+          'Develop and run the company’s in-house AI system and automations, reducing manual work across the team.',
+        ],
+      },
+      {
+        role: 'Full Stack Developer',
+        period: 'Jun 2024 – Nov 2026',
+        highlights: [
+          'Maintained websites for more than 600 clients across New Zealand, Australia, the United States and the United Kingdom.',
+          'Developed and customised WordPress and Shopify sites, along with REST API and SQL/NoSQL integrations.',
+          'Designed and built the company’s in-house AI system, centralising client context and automating repetitive tasks.',
+          'Saved the company tens of thousands of dollars through website migrations and performance optimisation.',
+          'Mentored and managed interns through code reviews, pair programming and structured feedback.',
+        ],
+      },
     ],
   },
   {
-    role: 'Full Stack Developer',
-    company: 'Gherkin Media',
-    companyUrl: 'https://gherkinmedia.co.nz',
-    period: 'Jun 2024 – Nov 2026',
-    emoji: '🥒',
-    highlights: [
-      'Looked after websites for 600+ clients across New Zealand, Australia, the US and the UK.',
-      'Spent most days in WordPress and Shopify, talking both into things they were never designed to do. The rest went on REST APIs and SQL/NoSQL integrations.',
-      'Built the in-house AI brain. It keeps every customer’s context on hand so nobody has to remember it, and takes the repetitive jobs off everyone’s plate.',
-      'Saved the company tens of thousands of dollars through website migrations and performance optimisation.',
-      'Mentored and managed the interns through code reviews, pair programming and structured feedback.',
-    ],
-  },
-  {
-    role: 'Freelance Web Developer',
     company: 'Self-Employed',
-    period: 'Oct 2023 – May 2024',
-    highlights: [
-      'Built e-commerce and full stack web applications with React and Next.js.',
-      'Delivered stores that generated $5k+ in online sales.',
-      'Raised user engagement by up to 40% with UX and performance work.',
+    roles: [
+      {
+        role: 'Freelance Web Developer',
+        period: 'Oct 2023 – May 2024',
+        highlights: [
+          'Built e-commerce and full stack web applications using React and Next.js.',
+          'Delivered online stores that generated more than $5,000 in sales.',
+          'Improved user engagement by up to 40% through UX and performance improvements.',
+        ],
+      },
     ],
   },
   {
-    role: 'Plant and Equipment / Mechanical Engineer',
     company: 'Ghella Abergeldie JV',
-    period: 'Apr 2021 – Mar 2023',
-    highlights: [
-      'Looked after plant and equipment on Auckland’s Central Interceptor tunnel.',
-      'Implemented a site-wide pre-start check app that improved efficiency by 60%.',
+    roles: [
+      {
+        role: 'Plant and Equipment / Mechanical Engineer',
+        period: 'Apr 2021 – Mar 2023',
+        highlights: [
+          'Implemented a site-wide pre-start check application that improved efficiency by 60%.',
+          'Managed the asset database for plant and equipment across multiple project sites.',
+          'Led the water treatment plant division, providing operational and administrative support.',
+          'Represented the health and safety committee, raising concerns and implementing improvements on the microtunnel sites.',
+          'Provided technical, administrative and organisational support to the Shafts and Microtunnels Mechanical team on Auckland’s Central Interceptor project.',
+        ],
+      },
     ],
   },
 ]

@@ -10,12 +10,17 @@ export interface Project {
   featured?: boolean
 }
 
-export interface ExperienceEntry {
+export interface ExperienceRole {
   role: string
-  company: string
-  companyUrl?: string
   period: string
   current?: boolean
   highlights: string[]
+}
+
+/** One employer. Roles run newest first; more than one role renders as a grouped block. */
+export interface ExperienceEntry {
+  company: string
+  companyUrl?: string
   emoji?: string
+  roles: ExperienceRole[]
 }
