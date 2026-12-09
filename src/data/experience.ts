@@ -13,7 +13,7 @@ export const experience: ExperienceEntry[] = [
         highlights: [
           'Lead the technical direction for how Gherkin Media builds, hosts and maintains client websites and applications.',
           'Own key technical decisions, including migrations, hosting, plugins and changes to live sites.',
-          'Manage the development team by assigning work, reviewing code, setting technical standards and mentoring interns.',
+          'Manage the development team by assigning work, reviewing code and setting technical standards.',
           'Deliver client projects in WordPress, Shopify and custom applications on schedule and to a launch-ready standard.',
           'Maintain the security, reliability and uptime of client sites, covering care plans, WordPress hosting, DNS and email deliverability.',
           'Develop and run the company’s in-house AI system and automations, reducing manual work across the team.',
