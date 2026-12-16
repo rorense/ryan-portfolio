@@ -87,7 +87,7 @@ function CompanyName({ entry }: { entry: ExperienceEntry }) {
           href={entry.companyUrl}
           target="_blank"
           rel="noreferrer"
-          className="underline decoration-ink-soft decoration-1 underline-offset-4 transition-colors duration-200 hover:text-vermilion hover:decoration-vermilion"
+          className="link underline-offset-4"
         >
           {entry.company}
         </a>
@@ -178,7 +178,7 @@ function GroupedRoles({ entry }: { entry: ExperienceEntry }) {
 
 export function Experience() {
   return (
-    <section id="experience" className="wrap scroll-mt-20 border-t border-rule py-14 md:py-20">
+    <section id="experience" className="wrap section">
       <div className="grid gap-x-10 gap-y-8 md:grid-cols-12">
         <div className="md:col-span-3">
           <h2 className="section-title">Where I’ve clocked in.</h2>

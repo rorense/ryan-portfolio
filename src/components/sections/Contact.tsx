@@ -10,7 +10,7 @@ const channels = [
 
 export function Contact() {
   return (
-    <section id="contact" className="wrap scroll-mt-20 border-t border-rule py-14 md:py-20">
+    <section id="contact" className="wrap section">
       <div className="grid gap-x-10 gap-y-8 md:grid-cols-12">
         <div className="md:col-span-3">
           <h2 className="section-title">Say hello.</h2>

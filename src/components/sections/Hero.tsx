@@ -39,13 +39,13 @@ export function Hero() {
           <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4 md:mt-11">
             <a
               href="#projects"
-              className="bg-ink px-7 py-3.5 font-sans text-[0.6875rem] font-medium uppercase tracking-[0.13em] text-paper transition-colors duration-200 hover:bg-vermilion"
+              className="label bg-ink px-7 py-3.5 text-paper transition-colors duration-200 hover:bg-vermilion"
             >
               See the work
             </a>
             <a
               href="#contact"
-              className="label py-3.5 text-ink underline decoration-ink-soft decoration-1 underline-offset-[7px] transition-colors duration-200 hover:text-vermilion hover:decoration-vermilion"
+              className="label link py-3.5 text-ink underline-offset-[7px]"
             >
               Say hello
             </a>

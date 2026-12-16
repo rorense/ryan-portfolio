@@ -10,9 +10,8 @@ const count =
     projects.length
   ] ?? projects.length
 
-// Links look like links: ink text, a visible underline, and a hit area 44px tall.
-const linkClass =
-  'label inline-block py-[0.8125rem] text-ink underline decoration-ink-soft decoration-1 underline-offset-[7px] transition-colors duration-200 hover:text-vermilion hover:decoration-vermilion'
+// Links look like links (.link in index.css), in ink, with a hit area 44px tall.
+const linkClass = 'label link inline-block py-[0.8125rem] text-ink underline-offset-[7px]'
 
 // Category keeps the label voice; the stack keeps each tool's own casing.
 function Meta({ project }: { project: Project }) {
@@ -46,7 +45,7 @@ function Links({ project }: { project: Project }) {
 
 export function Projects() {
   return (
-    <section id="projects" className="wrap scroll-mt-20 border-t border-rule py-14 md:py-20">
+    <section id="projects" className="wrap section">
       <div className="grid gap-x-10 gap-y-8 md:grid-cols-12">
         <div className="md:col-span-3">
           <h2 className="section-title">Things I’ve shipped.</h2>
