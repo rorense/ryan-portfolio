@@ -22,3 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Claude Code: share the preview configs, keep personal settings and worktrees local
+.claude/*
+!.claude/launch.json
