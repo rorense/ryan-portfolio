@@ -3,22 +3,14 @@
 @tailwind utilities;
 
 @layer base {
-  *,
-  *::before,
-  *::after {
-    box-sizing: border-box;
-  }
-
   html {
     scroll-behavior: smooth;
-    -webkit-text-size-adjust: 100%;
     scrollbar-width: thin;
     scrollbar-color: #c9bfaa theme('colors.paper');
   }
 
   body {
     @apply bg-paper font-serif text-ink;
-    margin: 0;
     font-size: 1.0625rem;
     line-height: 1.65;
     font-optical-sizing: auto;
@@ -36,13 +28,7 @@
     text-wrap: pretty;
   }
 
-  img {
-    display: block;
-    max-width: 100%;
-  }
-
   a {
-    color: inherit;
     text-underline-offset: 0.2em;
     text-decoration-thickness: from-font;
   }

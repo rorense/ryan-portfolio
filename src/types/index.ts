@@ -10,9 +10,13 @@ export interface Project {
   featured?: boolean
 }
 
+type Month = 'Jan' | 'Feb' | 'Mar' | 'Apr' | 'May' | 'Jun' | 'Jul' | 'Aug' | 'Sep' | 'Oct' | 'Nov' | 'Dec'
+type MonthYear = `${Month} ${number}`
+
 export interface ExperienceRole {
   role: string
-  period: string
+  /** Experience.tsx parses this for the duration line, so a typo fails the build instead of hiding it. */
+  period: `${MonthYear} – ${MonthYear | 'Present'}`
   current?: boolean
   highlights: string[]
 }

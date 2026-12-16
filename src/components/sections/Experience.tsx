@@ -28,16 +28,22 @@ function parseMonthYear(value = '') {
   return { month: monthValue, year: yearValue }
 }
 
+function splitPeriod(period: string) {
+  const [start = '', end = ''] = period.split(/ [-–] /).map((part) => part.trim())
+  return { start, end }
+}
+
 function formatDuration(period: string) {
-  const [startRaw, endRaw] = period.split(/ [-–] /).map((part) => part.trim())
+  const { start: startRaw, end: endRaw } = splitPeriod(period)
   const start = parseMonthYear(startRaw)
   if (!start) {
     return ''
   }
 
+  const now = new Date()
   const end =
     endRaw === 'Present'
-      ? { month: new Date().getMonth(), year: new Date().getFullYear() }
+      ? { month: now.getMonth(), year: now.getFullYear() }
       : parseMonthYear(endRaw)
 
   if (!end) {
@@ -59,11 +65,6 @@ function formatDuration(period: string) {
     return `${years} year${years === 1 ? '' : 's'}`
   }
   return `${months} month${months === 1 ? '' : 's'}`
-}
-
-function splitPeriod(period: string) {
-  const [start = '', end = ''] = period.split(/ [-–] /).map((part) => part.trim())
-  return { start, end }
 }
 
 function PeriodMeta({ period, current }: { period: string; current?: boolean }) {
