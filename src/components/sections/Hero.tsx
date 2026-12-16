@@ -22,13 +22,13 @@ export function Hero() {
             ))}
           </h1>
 
-          <p className="mt-5 font-serif text-xl italic leading-snug text-ink-mid md:mt-6 md:text-2xl">
+          <p className="mt-5 font-serif text-xl italic leading-snug text-ink-mid md:mt-6 md:text-2xl/8">
             Building software I’d rather not pay for
           </p>
 
           <div className="rule-draw mt-7 h-px bg-ink md:mt-9" />
 
-          <p className="mt-7 max-w-measure text-lg leading-[1.6] text-ink-mid md:text-xl">
+          <p className="mt-7 max-w-measure text-lg leading-[1.6] text-ink-mid md:text-xl/7">
             I started out on Auckland’s Central Interceptor, looking after the plant and equipment
             on what is, technically, a very large sewer. I kept noticing that better software sped
             the site up more than a bigger spanner ever could, so I hung up the hi-vis and learned

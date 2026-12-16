@@ -116,7 +116,7 @@ export function Projects() {
       {/* Everything else is an index: the same facts without a plate, so the lead work sets the pace. */}
       <div className="mt-14 grid gap-x-10 gap-y-6 md:mt-16 md:grid-cols-12">
         <div className="md:col-span-3">
-          <h3 className="font-serif text-xl font-normal leading-[1.15] text-ink md:text-2xl">
+          <h3 className="font-serif text-xl font-normal leading-[1.15] text-ink md:text-2xl/8">
             Also in the shed.
           </h3>
         </div>

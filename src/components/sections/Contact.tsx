@@ -40,7 +40,7 @@ export function Contact() {
                   </span>
                   <span
                     aria-hidden="true"
-                    className="ml-auto hidden translate-x-0 font-sans text-sm text-ink-soft transition-[transform,color] duration-300 ease-settle group-hover:translate-x-1.5 group-hover:text-vermilion group-focus-visible:translate-x-1.5 group-focus-visible:text-vermilion md:block"
+                    className="ml-auto hidden translate-x-0 font-sans text-sm text-ink-soft transition-[translate,color] duration-300 ease-settle group-hover:translate-x-1.5 group-hover:text-vermilion group-focus-visible:translate-x-1.5 group-focus-visible:text-vermilion md:block"
                   >
                     &#8594;
                   </span>

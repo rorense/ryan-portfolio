@@ -1,12 +1,35 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss' source(none);
+
+/* Scan the same files Tailwind 3's content setting did. */
+@source '../index.html';
+@source './**/*.{js,ts,jsx,tsx}';
+
+@theme {
+  /* Warm press sheet, warm black ink, one print red. */
+  --color-paper: #faf7f0;
+  --color-paper-deep: #f2ece0;
+  --color-ink: #16130f;
+  --color-ink-mid: #4a443b;
+  --color-ink-soft: #6e6659;
+  --color-rule: #ded6c6;
+  --color-rule-soft: #ebe5d9;
+  --color-vermilion: #b3351c;
+  --color-highlighter: #e8dcc0;
+
+  --font-serif: Newsreader, Georgia, 'Times New Roman', serif;
+  --font-sans: Archivo, system-ui, -apple-system, sans-serif;
+
+  /* Reading width, for max-w-measure. */
+  --container-measure: 68ch;
+
+  --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
+}
 
 @layer base {
   html {
     scroll-behavior: smooth;
     scrollbar-width: thin;
-    scrollbar-color: #c9bfaa theme('colors.paper');
+    scrollbar-color: #c9bfaa var(--color-paper);
   }
 
   body {
@@ -38,6 +61,13 @@
     @apply bg-highlighter text-ink;
   }
 
+  /* Tailwind 4's transition-colors also animates outline-color. With the ring colour set on every
+     element, not only on focus, the ring appears in vermilion at once instead of fading in from the
+     text colour. */
+  * {
+    @apply outline-vermilion;
+  }
+
   :focus-visible {
     @apply outline-vermilion;
     outline-width: 2px;
@@ -56,7 +86,7 @@
 
   ::-webkit-scrollbar-thumb {
     background-color: #c9bfaa;
-    border: 3px solid theme('colors.paper');
+    border: 3px solid var(--color-paper);
     border-radius: 99px;
   }
 
@@ -81,12 +111,6 @@
     @apply font-sans text-[0.6875rem] font-medium uppercase tracking-[0.13em] text-ink-soft;
   }
 
-  /* Text links look like links: a hairline underline that turns vermilion on hover.
-     Offset and padding stay with each link. */
-  .link {
-    @apply underline decoration-ink-soft decoration-1 transition-colors duration-200 hover:text-vermilion hover:decoration-vermilion;
-  }
-
   .section-title {
     @apply font-serif text-2xl font-normal leading-[1.15] text-ink md:text-[1.75rem];
   }
@@ -94,8 +118,15 @@
   /* The page's one piece of motion: the hero rule draws in like a pen stroke. */
   .rule-draw {
     transform-origin: left;
-    animation: rule-draw 1s theme('transitionTimingFunction.settle') 0.2s both;
+    animation: rule-draw 1s var(--ease-settle) 0.2s both;
   }
+}
+
+/* Text links look like links: a hairline underline that turns vermilion on hover.
+   Offset and padding stay with each link. A utility rather than a component: Tailwind 4 layers
+   components below utilities, and the hover colour has to beat the text-ink these links carry. */
+@utility link {
+  @apply underline decoration-ink-soft decoration-1 transition-colors duration-200 hover:text-vermilion hover:decoration-vermilion;
 }
 
 @keyframes rule-draw {
