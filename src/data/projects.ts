@@ -1,6 +1,6 @@
 import type { Project } from '../types'
 import paradoxImage from '../assets/paradox.jpg'
-import michaelReidImage from '../assets/MichaelReid2.png'
+import michaelReidImage from '../assets/MichaelReid2.webp'
 import vvbakesImage from '../assets/vvbakes.png'
 import proquipxImage from '../assets/proquipx2.png'
 import misenImage from '../assets/Mise-frames.jpg'
