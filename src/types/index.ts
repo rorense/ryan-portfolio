@@ -26,5 +26,6 @@ export interface ExperienceEntry {
   company: string
   companyUrl?: string
   emoji?: string
-  roles: ExperienceRole[]
+  /** At least one: Experience.tsx reads the first role, so an empty list fails the build instead of crashing the page. */
+  roles: [ExperienceRole, ...ExperienceRole[]]
 }
