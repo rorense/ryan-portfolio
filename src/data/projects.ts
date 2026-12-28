@@ -1,11 +1,11 @@
 import type { Project } from '../types'
-import paradoxImage from '../assets/paradox.jpg'
+import paradoxImage from '../assets/paradox.webp'
 import michaelReidImage from '../assets/MichaelReid2.webp'
 import vvbakesImage from '../assets/vvbakes.png'
 import proquipxImage from '../assets/proquipx2.png'
 import misenImage from '../assets/Mise-frames.jpg'
 import rvBudgetImage from '../assets/rv-budget.png'
-import tallyImage from '../assets/tally.png'
+import tallyImage from '../assets/tally.webp'
 import inzelaImage from '../assets/inzela.jpg'
 
 export const projects: Project[] = [
