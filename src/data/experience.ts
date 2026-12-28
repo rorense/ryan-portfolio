@@ -40,7 +40,6 @@ export const experience: ExperienceEntry[] = [
         highlights: [
           'Built e-commerce and full stack web applications using React and Next.js.',
           'Delivered online stores that generated more than $5,000 in sales.',
-          'Improved user engagement by up to 40% through UX and performance improvements.',
         ],
       },
     ],
