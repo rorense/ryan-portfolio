@@ -22,7 +22,7 @@ export const experience: ExperienceEntry[] = [
         role: 'Full Stack Developer',
         period: 'Jun 2024 – Nov 2026',
         highlights: [
-          'Maintained websites for more than 600 clients across New Zealand, Australia, the United States and the United Kingdom.',
+          'Maintained more than 600 client websites across New Zealand, Australia, the United States and the United Kingdom.',
           'Developed and customised WordPress and Shopify sites, along with REST API and SQL/NoSQL integrations.',
           'Designed and built the company’s in-house AI system, centralising client context and automating repetitive tasks.',
           'Saved the company tens of thousands of dollars through website migrations and performance optimisation.',

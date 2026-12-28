@@ -4,12 +4,6 @@ import type { Project } from '../../types'
 const lead = projects.filter((project) => project.featured)
 const more = projects.filter((project) => !project.featured)
 
-// The intro counts the data, spelled out while that reads well; past twelve it falls back to digits.
-const count =
-  ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'][
-    projects.length
-  ] ?? projects.length
-
 // The padding makes the hit area 44px tall.
 const linkClass = 'label link inline-block py-[0.8125rem] text-ink underline-offset-[7px]'
 
@@ -51,8 +45,7 @@ export function Projects() {
 
         <div className="md:col-span-9">
           <p className="max-w-measure text-lg leading-[1.6] text-ink-mid">
-            {count} projects, a mix of client work and my own. A couple of mine exist because I’d
-            rather build an app than pay for one.
+            A mix of client work and my own.
           </p>
         </div>
       </div>

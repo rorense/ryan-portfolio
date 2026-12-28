@@ -66,7 +66,7 @@ export const projects: Project[] = [
   {
     title: 'RV Budget',
     description:
-      'A household budget app my partner and I run on our own money, built to replace a PocketSmith subscription. Balances and transactions arrive straight from our banks through the Akahu API, categories and budgets stay ours to edit, and both laptops and both phones read the same shared figures.',
+      'A household budget app my partner and I run on our own money. Balances and transactions arrive straight from our banks through the Akahu API, categories and budgets stay ours to edit, and both laptops and both phones read the same shared figures.',
     outcome: 'One less monthly subscription for the household',
     stack: ['Next.js', 'TypeScript', 'Akahu API', 'Postgres'],
     heroImage: rvBudgetImage,
@@ -75,7 +75,7 @@ export const projects: Project[] = [
   {
     title: 'Tally',
     description:
-      'An offline-first travel budget tracker for iOS and Android, built for a Europe trip. Each expense is entered in local currency and locked to the live NZD rate at that moment. Card conversion fees and cashback count too, so the credit card bill back home holds no surprises. A partner joins the same trip with a code, and it all works with no signal, then syncs over wifi.',
+      'An offline-first travel budget tracker for iOS and Android, built for a Europe trip. Each expense is entered in local currency and locked to the live NZD rate at that moment. Card conversion fees and cashback count too. A partner joins the same trip with a code, and changes sync over wifi.',
     outcome: 'A shared trip ledger that works with no signal',
     stack: ['React Native', 'Expo', 'SQLite', 'Supabase'],
     heroImage: tallyImage,
@@ -86,7 +86,7 @@ export const projects: Project[] = [
   {
     title: 'Mise en',
     description:
-      'A recipe library and cook log for iOS and Android. Rather than pay for one, I built my own around how I actually cook. Search takes filters like has:chicken, no:nuts and mins<30, and each cook is logged, with a photo if I want one. Everything stays on the phone in SQLite.',
+      'A recipe library and cook log for iOS and Android. I built it around how I actually cook. Search takes filters like has:chicken, no:nuts and mins<30, and each cook is logged, with a photo if I want one. Everything stays on the phone in SQLite.',
     outcome: 'Answers “what’s for dinner?” in one search',
     stack: ['React Native', 'Expo', 'Expo Router', 'SQLite'],
     heroImage: misenImage,
