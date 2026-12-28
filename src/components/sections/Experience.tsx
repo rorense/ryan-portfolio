@@ -104,12 +104,9 @@ function GroupedRoles({ entry }: { entry: ExperienceEntry }) {
         <div className="md:pt-2">
           <PeriodMeta period={tenure} />
         </div>
-        <div>
-          <h3 className={roleTitle}>
-            <CompanyName entry={entry} />
-          </h3>
-          <p className="mt-1.5 text-ink-soft">{entry.roles.length} roles</p>
-        </div>
+        <h3 className={roleTitle}>
+          <CompanyName entry={entry} />
+        </h3>
       </div>
 
       <ol className="mt-8 space-y-10 md:mt-10">

@@ -104,7 +104,7 @@ export function Projects() {
       </div>
 
       <div className="mt-14 grid gap-x-10 gap-y-6 md:mt-16 md:grid-cols-12">
-        <h3 className="text-xl leading-[1.15] md:col-span-3 md:text-2xl/8">Also in the shed.</h3>
+        <h3 className="section-title md:col-span-3">Also in the shed.</h3>
 
         <ul className="md:col-span-9">
           {more.map((project) => (
