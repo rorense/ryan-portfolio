@@ -1,6 +1,3 @@
-// Authored as three lines, not wrapped into three, so the breaks fall where they were set.
-const headline = ['Software', 'engineer,', 'ex-mechanical.']
-
 const masthead = [
   { label: 'Based', value: 'Auckland, New Zealand' },
   { label: 'Now', value: 'Technical lead, Gherkin Media' },
@@ -14,15 +11,11 @@ export function Hero() {
     <section className="wrap pb-16 pt-14 md:pb-28 md:pt-24">
       <div className="grid gap-x-10 gap-y-12 md:grid-cols-12">
         <div className="md:col-span-7">
-          <h1 className="font-serif text-[clamp(2.5rem,9.5vw,6rem)] font-normal leading-[0.95] tracking-[-0.035em] text-ink">
-            {headline.map((line) => (
-              <span key={line} className="block">
-                {line}
-              </span>
-            ))}
+          <h1 className="text-[clamp(2.5rem,9.5vw,6rem)] leading-[0.95] tracking-[-0.035em]">
+            Software<br />engineer,<br />ex-mechanical.
           </h1>
 
-          <p className="mt-5 font-serif text-xl italic leading-snug text-ink-mid md:mt-6 md:text-2xl/8">
+          <p className="mt-5 text-xl italic leading-snug text-ink-mid md:mt-6 md:text-2xl/8">
             Building software I’d rather not pay for
           </p>
 
@@ -56,7 +49,7 @@ export function Hero() {
           {masthead.map((item) => (
             <div key={item.label} className="border-t border-rule py-3 last:border-b">
               <dt className="label">{item.label}</dt>
-              <dd className="mt-1 text-[0.9375rem] leading-snug text-ink">{item.value}</dd>
+              <dd className="mt-1 text-[0.9375rem] leading-snug">{item.value}</dd>
             </div>
           ))}
         </dl>

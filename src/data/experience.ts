@@ -9,7 +9,6 @@ export const experience: ExperienceEntry[] = [
       {
         role: 'Technical Lead',
         period: 'Dec 2026 – Present',
-        current: true,
         highlights: [
           'Lead the technical direction for how Gherkin Media builds, hosts and maintains client websites and applications.',
           'Own key technical decisions, including migrations, hosting, plugins and changes to live sites.',

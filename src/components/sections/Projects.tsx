@@ -10,7 +10,7 @@ const count =
     projects.length
   ] ?? projects.length
 
-// Links look like links (.link in index.css), in ink, with a hit area 44px tall.
+// The padding makes the hit area 44px tall.
 const linkClass = 'label link inline-block py-[0.8125rem] text-ink underline-offset-[7px]'
 
 // Category keeps the label voice; the stack keeps each tool's own casing.
@@ -47,9 +47,7 @@ export function Projects() {
   return (
     <section id="projects" className="wrap section">
       <div className="grid gap-x-10 gap-y-8 md:grid-cols-12">
-        <div className="md:col-span-3">
-          <h2 className="section-title">Things I’ve shipped.</h2>
-        </div>
+        <h2 className="section-title md:col-span-3">Things I’ve shipped.</h2>
 
         <div className="md:col-span-9">
           <p className="max-w-measure text-lg leading-[1.6] text-ink-mid">
@@ -59,9 +57,8 @@ export function Projects() {
         </div>
       </div>
 
-      {/* Lead plates run the full measure. The image always sits left, so every title starts on one line. */}
       <div className="mt-10 md:mt-12">
-        {lead.map((project, index) => {
+        {lead.map((project) => {
           const href = project.liveUrl ?? project.githubUrl
 
           return (
@@ -81,14 +78,14 @@ export function Projects() {
                 <img
                   src={project.heroImage}
                   alt=""
-                  loading={index === 0 ? 'eager' : 'lazy'}
+                  loading="lazy"
                   decoding="async"
                   className="aspect-[16/10] w-full object-cover transition-transform duration-[900ms] ease-settle group-hover:scale-[1.018]"
                 />
               </a>
 
               <div>
-                <h3 className="font-serif text-[clamp(2rem,4.5vw,3rem)] font-normal leading-[1.05] tracking-[-0.025em] text-ink">
+                <h3 className="text-[clamp(2rem,4.5vw,3rem)] leading-[1.05] tracking-[-0.025em]">
                   <a href={href} target="_blank" rel="noreferrer">
                     {project.title}
                   </a>
@@ -100,7 +97,7 @@ export function Projects() {
                   <Meta project={project} />
                 </div>
 
-                <p className="mt-5 max-w-measure font-serif text-xl italic leading-snug text-ink md:text-[1.375rem]">
+                <p className="mt-5 max-w-measure text-xl italic leading-snug md:text-[1.375rem]">
                   {project.outcome}
                 </p>
 
@@ -113,13 +110,8 @@ export function Projects() {
         })}
       </div>
 
-      {/* Everything else is an index: the same facts without a plate, so the lead work sets the pace. */}
       <div className="mt-14 grid gap-x-10 gap-y-6 md:mt-16 md:grid-cols-12">
-        <div className="md:col-span-3">
-          <h3 className="font-serif text-xl font-normal leading-[1.15] text-ink md:text-2xl/8">
-            Also in the shed.
-          </h3>
-        </div>
+        <h3 className="text-xl leading-[1.15] md:col-span-3 md:text-2xl/8">Also in the shed.</h3>
 
         <ul className="md:col-span-9">
           {more.map((project) => (
@@ -128,7 +120,7 @@ export function Projects() {
               className="grid gap-x-10 gap-y-3 border-t border-rule py-6 last:border-b lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]"
             >
               <div>
-                <h4 className="font-serif text-2xl font-normal leading-tight tracking-[-0.015em] text-ink">
+                <h4 className="text-2xl leading-tight tracking-[-0.015em]">
                   {project.title}
                 </h4>
                 <div className="mt-2">
@@ -137,7 +129,7 @@ export function Projects() {
               </div>
 
               <div>
-                <p className="max-w-measure font-serif text-lg italic leading-snug text-ink">
+                <p className="max-w-measure text-lg italic leading-snug">
                   {project.outcome}
                 </p>
                 <p className="mt-2 max-w-measure text-[0.9375rem] leading-[1.6] text-ink-mid">

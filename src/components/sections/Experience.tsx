@@ -1,70 +1,27 @@
 import { experience } from '../../data/experience'
 import type { ExperienceEntry } from '../../types'
 
-const monthIndex: Record<string, number> = {
-  Jan: 0,
-  Feb: 1,
-  Mar: 2,
-  Apr: 3,
-  May: 4,
-  Jun: 5,
-  Jul: 6,
-  Aug: 7,
-  Sep: 8,
-  Oct: 9,
-  Nov: 10,
-  Dec: 11,
+const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+
+/** 'Jun 2024' as a count of months, so two dates subtract. The type of `period` has checked the format. */
+function toMonths(date: string) {
+  return Number(date.slice(4)) * 12 + monthNames.indexOf(date.slice(0, 3))
 }
 
-function parseMonthYear(value = '') {
-  const [month, year] = value.trim().split(' ')
-  const monthValue = monthIndex[month]
-  const yearValue = Number(year)
-
-  if (monthValue === undefined || Number.isNaN(yearValue)) {
-    return null
-  }
-
-  return { month: monthValue, year: yearValue }
-}
-
-function splitPeriod(period: string) {
-  const [start = '', end = ''] = period.split(/ [-–] /).map((part) => part.trim())
-  return { start, end }
+function plural(count: number, unit: string) {
+  return `${count} ${unit}${count === 1 ? '' : 's'}`
 }
 
 function formatDuration(period: string) {
-  const { start: startRaw, end: endRaw } = splitPeriod(period)
-  const start = parseMonthYear(startRaw)
-  if (!start) {
-    return ''
-  }
-
+  const [start, end] = period.split(' – ')
   const now = new Date()
-  const end =
-    endRaw === 'Present'
-      ? { month: now.getMonth(), year: now.getFullYear() }
-      : parseMonthYear(endRaw)
+  const last = end === 'Present' ? now.getFullYear() * 12 + now.getMonth() : toMonths(end)
+  // A role can be listed before its first month starts; it then has no duration yet.
+  const total = Math.max(0, last - toMonths(start) + 1)
+  const years = Math.floor(total / 12)
+  const months = total % 12
 
-  if (!end) {
-    return ''
-  }
-
-  const totalMonths = (end.year - start.year) * 12 + (end.month - start.month) + 1
-  if (totalMonths <= 0) {
-    return ''
-  }
-
-  const years = Math.floor(totalMonths / 12)
-  const months = totalMonths % 12
-
-  if (years > 0 && months > 0) {
-    return `${years} year${years === 1 ? '' : 's'}, ${months} month${months === 1 ? '' : 's'}`
-  }
-  if (years > 0) {
-    return `${years} year${years === 1 ? '' : 's'}`
-  }
-  return `${months} month${months === 1 ? '' : 's'}`
+  return [years && plural(years, 'year'), months && plural(months, 'month')].filter(Boolean).join(', ')
 }
 
 function PeriodMeta({ period, current }: { period: string; current?: boolean }) {
@@ -104,7 +61,6 @@ function Highlights({ items }: { items: string[] }) {
     <ul className="mt-5 max-w-measure space-y-2.5 text-ink-mid">
       {items.map((highlight) => (
         <li key={highlight} className="flex gap-3 leading-[1.6]">
-          {/* Hairline marker, drawn rather than set as a dash character. */}
           <span aria-hidden="true" className="mt-[0.8em] h-px w-3 shrink-0 bg-ink-soft/45" />
           <span>{highlight}</span>
         </li>
@@ -114,8 +70,7 @@ function Highlights({ items }: { items: string[] }) {
 }
 
 const row = 'grid gap-x-10 gap-y-4 md:grid-cols-[9rem_1fr]'
-const roleTitle =
-  'font-serif text-2xl font-normal leading-tight tracking-[-0.015em] text-ink md:text-[1.75rem]'
+const roleTitle = 'text-2xl leading-tight tracking-[-0.015em] md:text-[1.75rem]'
 
 /** One role at one employer: the role leads, the company sits under it. */
 function SingleRole({ entry }: { entry: ExperienceEntry }) {
@@ -124,7 +79,7 @@ function SingleRole({ entry }: { entry: ExperienceEntry }) {
   return (
     <article className={`${row} border-t border-rule py-8 last:border-b md:py-10`}>
       <div className="md:pt-2">
-        <PeriodMeta period={only.period} current={only.current} />
+        <PeriodMeta period={only.period} current={only.period.endsWith('Present')} />
       </div>
       <div>
         <h3 className={roleTitle}>{only.role}</h3>
@@ -141,7 +96,7 @@ function SingleRole({ entry }: { entry: ExperienceEntry }) {
 function GroupedRoles({ entry }: { entry: ExperienceEntry }) {
   const newest = entry.roles[0]
   const oldest = entry.roles[entry.roles.length - 1]
-  const tenure = `${splitPeriod(oldest.period).start} – ${splitPeriod(newest.period).end}`
+  const tenure = `${oldest.period.split(' – ')[0]} – ${newest.period.split(' – ')[1]}`
 
   return (
     <article className="border-t border-rule py-8 last:border-b md:py-10">
@@ -161,10 +116,10 @@ function GroupedRoles({ entry }: { entry: ExperienceEntry }) {
         {entry.roles.map((item) => (
           <li key={`${item.role}-${item.period}`} className={row}>
             <div className="md:pt-1">
-              <PeriodMeta period={item.period} current={item.current} />
+              <PeriodMeta period={item.period} current={item.period.endsWith('Present')} />
             </div>
             <div className="border-l border-rule-soft pl-5 md:pl-6">
-              <h4 className="font-serif text-xl font-normal leading-tight tracking-[-0.01em] text-ink md:text-[1.375rem]">
+              <h4 className="text-xl leading-tight tracking-[-0.01em] md:text-[1.375rem]">
                 {item.role}
               </h4>
               <Highlights items={item.highlights} />
@@ -180,9 +135,7 @@ export function Experience() {
   return (
     <section id="experience" className="wrap section">
       <div className="grid gap-x-10 gap-y-8 md:grid-cols-12">
-        <div className="md:col-span-3">
-          <h2 className="section-title">Where I’ve clocked in.</h2>
-        </div>
+        <h2 className="section-title md:col-span-3">Where I’ve clocked in.</h2>
 
         <div className="md:col-span-9">
           {experience.map((entry) =>

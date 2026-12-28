@@ -1,11 +1,6 @@
-@import 'tailwindcss' source(none);
-
-/* Scan the same files Tailwind 3's content setting did. */
-@source '../index.html';
-@source './**/*.{js,ts,jsx,tsx}';
+@import 'tailwindcss' source('.');
 
 @theme {
-  /* Warm press sheet, warm black ink, one print red. */
   --color-paper: #faf7f0;
   --color-paper-deep: #f2ece0;
   --color-ink: #16130f;
@@ -33,12 +28,9 @@
   }
 
   body {
-    @apply bg-paper font-serif text-ink;
+    @apply bg-paper font-serif text-ink antialiased;
     font-size: 1.0625rem;
     line-height: 1.65;
-    font-optical-sizing: auto;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
   }
 
   h1,
@@ -51,12 +43,6 @@
     text-wrap: pretty;
   }
 
-  a {
-    text-underline-offset: 0.2em;
-    text-decoration-thickness: from-font;
-  }
-
-  /* Browser surfaces: the parts of the page nobody draws, themed from the palette. */
   ::selection {
     @apply bg-highlighter text-ink;
   }
@@ -69,7 +55,6 @@
   }
 
   :focus-visible {
-    @apply outline-vermilion;
     outline-width: 2px;
     outline-style: solid;
     outline-offset: 3px;
@@ -100,31 +85,26 @@
     @apply mx-auto w-full max-w-[74rem] px-6 md:px-10;
   }
 
-  /* Sections after the hero: a hairline above, one vertical rhythm, and room under the sticky header
-     for anchor jumps. */
+  /* scroll-mt keeps anchor jumps clear of the sticky header. */
   .section {
     @apply scroll-mt-20 border-t border-rule py-14 md:py-20;
   }
 
-  /* Marginalia label: the quiet Archivo voice that carries meta, never a heading. */
   .label {
     @apply font-sans text-[0.6875rem] font-medium uppercase tracking-[0.13em] text-ink-soft;
   }
 
   .section-title {
-    @apply font-serif text-2xl font-normal leading-[1.15] text-ink md:text-[1.75rem];
+    @apply text-2xl leading-[1.15] md:text-[1.75rem];
   }
 
-  /* The page's one piece of motion: the hero rule draws in like a pen stroke. */
   .rule-draw {
     transform-origin: left;
     animation: rule-draw 1s var(--ease-settle) 0.2s both;
   }
 }
 
-/* Text links look like links: a hairline underline that turns vermilion on hover.
-   Offset and padding stay with each link. A utility rather than a component: Tailwind 4 layers
-   components below utilities, and the hover colour has to beat the text-ink these links carry. */
+/* A utility, not a component: components sit in a lower layer, where text-ink would beat the hover colour. */
 @utility link {
   @apply underline decoration-ink-soft decoration-1 transition-colors duration-200 hover:text-vermilion hover:decoration-vermilion;
 }

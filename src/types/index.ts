@@ -17,15 +17,13 @@ export interface ExperienceRole {
   role: string
   /** Experience.tsx parses this for the duration line, so a typo fails the build instead of hiding it. */
   period: `${MonthYear} – ${MonthYear | 'Present'}`
-  current?: boolean
   highlights: string[]
 }
 
-/** One employer. Roles run newest first; more than one role renders as a grouped block. */
 export interface ExperienceEntry {
   company: string
   companyUrl?: string
   emoji?: string
-  /** At least one: Experience.tsx reads the first role, so an empty list fails the build instead of crashing the page. */
+  /** Newest first, never empty: Experience.tsx reads the first and last role. */
   roles: [ExperienceRole, ...ExperienceRole[]]
 }

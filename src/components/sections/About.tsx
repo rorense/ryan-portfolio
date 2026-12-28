@@ -8,9 +8,7 @@ export function About() {
   return (
     <section id="about" className="wrap section">
       <div className="grid gap-x-10 gap-y-8 md:grid-cols-12">
-        <div className="md:col-span-3">
-          <h2 className="section-title">Less mud, more merge conflicts.</h2>
-        </div>
+        <h2 className="section-title md:col-span-3">Less mud, more merge conflicts.</h2>
 
         <div className="md:col-span-9">
           <div className="max-w-measure space-y-5 text-lg leading-[1.65] text-ink-mid">
@@ -42,7 +40,7 @@ export function About() {
                 key={item.award}
                 className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-t border-rule-soft py-3 last:border-b"
               >
-                <dt className="text-[0.9375rem] text-ink">{item.award}</dt>
+                <dt className="text-[0.9375rem]">{item.award}</dt>
                 <dd className="label tabular-nums">{item.detail}</dd>
               </div>
             ))}

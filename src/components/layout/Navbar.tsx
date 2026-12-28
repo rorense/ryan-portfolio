@@ -11,7 +11,7 @@ export function Navbar() {
       <nav className="wrap flex items-baseline justify-between py-3 md:py-4">
         <a
           href="#top"
-          className="font-serif text-base tracking-[-0.01em] text-ink transition-colors duration-200 hover:text-vermilion md:text-lg"
+          className="text-base tracking-[-0.01em] transition-colors duration-200 hover:text-vermilion md:text-lg"
         >
           Ryan Orense
         </a>
