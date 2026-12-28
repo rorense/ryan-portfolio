@@ -15,7 +15,7 @@
   --font-sans: Archivo, system-ui, -apple-system, sans-serif;
 
   /* Reading width, for max-w-measure. */
-  --container-measure: 68ch;
+  --container-measure: 58ch;
 
   --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
 }

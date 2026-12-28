@@ -28,7 +28,7 @@ export function Contact() {
                   {...(channel.href.startsWith('http') && { target: '_blank', rel: 'noreferrer' })}
                   className="group flex flex-wrap items-baseline gap-x-8 gap-y-1 py-5 transition-colors duration-200 hover:text-vermilion focus-visible:text-vermilion md:gap-x-10 md:py-6"
                 >
-                  <span className="label w-24 transition-colors duration-200 group-hover:text-vermilion group-focus-visible:text-vermilion">
+                  <span className="label w-full sm:w-24 transition-colors duration-200 group-hover:text-vermilion group-focus-visible:text-vermilion">
                     {channel.label}
                   </span>
                   <span className="text-xl tracking-[-0.01em] md:text-2xl">
