@@ -61,25 +61,6 @@
     outline-style: solid;
     outline-offset: 3px;
   }
-
-  ::-webkit-scrollbar {
-    width: 12px;
-    height: 12px;
-  }
-
-  ::-webkit-scrollbar-track {
-    @apply bg-paper;
-  }
-
-  ::-webkit-scrollbar-thumb {
-    background-color: #c9bfaa;
-    border: 3px solid var(--color-paper);
-    border-radius: 99px;
-  }
-
-  ::-webkit-scrollbar-thumb:hover {
-    background-color: #a89d85;
-  }
 }
 
 @layer components {
