@@ -39,8 +39,7 @@ export const projects: Project[] = [
     stack: ['Next.js', 'TypeScript', 'Sanity', 'Tailwind CSS'],
     heroImage: inzelaImage,
     category: 'Website Rebuild',
-    // ponytail: vercel.app until the domain is connected, then https://www.inzela.com (the canonical host)
-    liveUrl: 'https://inzela.vercel.app',
+    liveUrl: 'https://www.inzela.com',
   },
   {
     title: 'vvbakes',
